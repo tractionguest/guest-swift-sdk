@@ -33,8 +33,9 @@ public struct Invite: Codable {
     public var lastName: String?
     public var firstName: String?
     public var groupVisit: GroupVisit?
+    public var assignedStall: AssignedStall?
 
-    public init(id: Int, registration: Registration?, mobileNumber: String?, email: String?, endDate: Date?, inviteWatchlist: InviteWatchlist?, hosts: [Host]?, watchlistColour: WatchlistColour?, location: Location?, startDate: Date?, lastName: String?, firstName: String?, groupVisit: GroupVisit?) {
+    public init(id: Int, registration: Registration?, mobileNumber: String?, email: String?, endDate: Date?, inviteWatchlist: InviteWatchlist?, hosts: [Host]?, watchlistColour: WatchlistColour?, location: Location?, startDate: Date?, lastName: String?, firstName: String?, groupVisit: GroupVisit?, assignedStall: AssignedStall?) {
         self.id = id
         self.registration = registration
         self.mobileNumber = mobileNumber
@@ -48,6 +49,7 @@ public struct Invite: Codable {
         self.lastName = lastName
         self.firstName = firstName
         self.groupVisit = groupVisit
+        self.assignedStall = assignedStall
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable { 
@@ -64,6 +66,7 @@ public struct Invite: Codable {
         case lastName = "last_name"
         case firstName = "first_name"
         case groupVisit = "group_visit"
+        case assignedStall = "assigned_stall"
     }
 
 }
