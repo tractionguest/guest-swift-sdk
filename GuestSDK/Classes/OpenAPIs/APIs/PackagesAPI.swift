@@ -51,7 +51,8 @@ open class PackagesAPI {
     }
 
     /**
-
+     Delete Package
+     
      - parameter packageId: (path)  
      - parameter idempotencyKey: (header) An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
@@ -69,6 +70,7 @@ open class PackagesAPI {
     }
 
     /**
+     Delete Package
      - DELETE /packages/{package_id}
      - Delete a pacakge
      - :

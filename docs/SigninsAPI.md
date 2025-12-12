@@ -114,7 +114,7 @@ Name | Type | Description  | Notes
 
 # **getSignins**
 ```swift
-    open class func getSignins(locationIds: String? = nil, withColours: String? = nil, query: String? = nil, withAcknowledged: Bool? = nil, withSignedIn: Bool? = nil, signinBefore: Date? = nil, signinAfter: Date? = nil, limit: Int? = nil, offset: Int? = nil, querySort: QuerySort_getSignins? = nil, include: String? = nil, completion: @escaping (_ data: PaginatedSigninsList?, _ error: Error?) -> Void)
+    open class func getSignins(locationIds: String? = nil, withColours: String? = nil, query: String? = nil, withAcknowledged: Bool? = nil, withSignedIn: Bool? = nil, signinBefore: Date? = nil, signinAfter: Date? = nil, limit: Int? = nil, offset: Int? = nil, querySort: QuerySort_getSignins? = nil, include: String? = nil, includeAnonymized: Bool? = nil, completion: @escaping (_ data: PaginatedSigninsList?, _ error: Error?) -> Void)
 ```
 
 List all Signins
@@ -137,9 +137,10 @@ let limit = 987 // Int | Limits the results to a specified number, defaults to 5
 let offset = 987 // Int | Offsets the results to a specified number, defaults to 0 (optional)
 let querySort = "querySort_example" // String | Allows you to override ordering by most relevant results when querying (optional)
 let include = "include_example" // String | A list of comma-separated related models to include (optional)
+let includeAnonymized = true // Bool | Set this flag to `true` to include anonymized signins in the response (optional)
 
 // List all Signins
-SigninsAPI.getSignins(locationIds: locationIds, withColours: withColours, query: query, withAcknowledged: withAcknowledged, withSignedIn: withSignedIn, signinBefore: signinBefore, signinAfter: signinAfter, limit: limit, offset: offset, querySort: querySort, include: include) { (response, error) in
+SigninsAPI.getSignins(locationIds: locationIds, withColours: withColours, query: query, withAcknowledged: withAcknowledged, withSignedIn: withSignedIn, signinBefore: signinBefore, signinAfter: signinAfter, limit: limit, offset: offset, querySort: querySort, include: include, includeAnonymized: includeAnonymized) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -166,6 +167,7 @@ Name | Type | Description  | Notes
  **offset** | **Int** | Offsets the results to a specified number, defaults to 0 | [optional] 
  **querySort** | **String** | Allows you to override ordering by most relevant results when querying | [optional] 
  **include** | **String** | A list of comma-separated related models to include | [optional] 
+ **includeAnonymized** | **Bool** | Set this flag to &#x60;true&#x60; to include anonymized signins in the response | [optional] 
 
 ### Return type
 
@@ -197,7 +199,7 @@ Update, acknowledge, or `Signout` a `Signin`
 import GuestSDK
 
 let signinId = "signinId_example" // String | 
-let signinUpdateParams = SigninUpdateParams(isSignedOut: false, isAcknowledged: false, isAccountedFor: false) // SigninUpdateParams | The only updatable values for a `Signin` are `badge_number`, `badge_returned`, `is_accounted_for`, `is_signed_out`, and `is_acknowledged`.  `is_signed_out` and `is_acknowledged` are pseudo attributes that once set to true, are irreversible.
+let signinUpdateParams = SigninUpdateParams(isSignedOut: false, isAcknowledged: false, isAccountedFor: false) // SigninUpdateParams | The only updatable values for a `Signin` are `badge_number`, `badge_returned`, `is_accounted_for`, `is_signed_out`, and `is_acknowledged`. `is_signed_out` and `is_acknowledged` are pseudo attributes that once set to true, are irreversible.
 let idempotencyKey = "idempotencyKey_example" // String | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
 // Update a Signin
@@ -218,7 +220,7 @@ SigninsAPI.updateSignin(signinId: signinId, signinUpdateParams: signinUpdatePara
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **signinId** | **String** |  | 
- **signinUpdateParams** | [**SigninUpdateParams**](SigninUpdateParams.md) | The only updatable values for a &#x60;Signin&#x60; are &#x60;badge_number&#x60;, &#x60;badge_returned&#x60;, &#x60;is_accounted_for&#x60;, &#x60;is_signed_out&#x60;, and &#x60;is_acknowledged&#x60;.  &#x60;is_signed_out&#x60; and &#x60;is_acknowledged&#x60; are pseudo attributes that once set to true, are irreversible. | 
+ **signinUpdateParams** | [**SigninUpdateParams**](SigninUpdateParams.md) | The only updatable values for a &#x60;Signin&#x60; are &#x60;badge_number&#x60;, &#x60;badge_returned&#x60;, &#x60;is_accounted_for&#x60;, &#x60;is_signed_out&#x60;, and &#x60;is_acknowledged&#x60;. &#x60;is_signed_out&#x60; and &#x60;is_acknowledged&#x60; are pseudo attributes that once set to true, are irreversible. | 
  **idempotencyKey** | **String** | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored | [optional] 
 
 ### Return type
