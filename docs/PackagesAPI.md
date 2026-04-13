@@ -5,7 +5,7 @@ All URIs are relative to *https://us.tractionguest.com/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createPackage**](PackagesAPI.md#createpackage) | **POST** /packages | Create package
-[**deletePackage**](PackagesAPI.md#deletepackage) | **DELETE** /packages/{package_id} | 
+[**deletePackage**](PackagesAPI.md#deletepackage) | **DELETE** /packages/{package_id} | Delete Package
 [**getPackage**](PackagesAPI.md#getpackage) | **GET** /packages/{package_id} | Get Package
 [**getPackages**](PackagesAPI.md#getpackages) | **GET** /packages | Get packages
 [**updatePackage**](PackagesAPI.md#updatepackage) | **PUT** /packages/{package_id} | Update Package
@@ -66,7 +66,7 @@ Name | Type | Description  | Notes
     open class func deletePackage(packageId: String, idempotencyKey: String? = nil, completion: @escaping (_ data: Void?, _ error: Error?) -> Void)
 ```
 
-
+Delete Package
 
 Delete a pacakge
 
@@ -78,6 +78,7 @@ import GuestSDK
 let packageId = "packageId_example" // String | 
 let idempotencyKey = "idempotencyKey_example" // String | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
 
+// Delete Package
 PackagesAPI.deletePackage(packageId: packageId, idempotencyKey: idempotencyKey) { (response, error) in
     guard error == nil else {
         print(error)
