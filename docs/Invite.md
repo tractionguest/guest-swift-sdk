@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **lastName** | **String** |  | 
 **firstName** | **String** |  | 
 **groupVisit** | [**GroupVisit**](GroupVisit.md) |  | [optional] 
+**assignedStall** | [**AssignedStall**](AssignedStall.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
