@@ -11,6 +11,10 @@ import Foundation
 public struct Invite: Codable { 
 
 
+    public enum Status: String, Codable, CaseIterable {
+        case invited = "invited"
+        case registered = "registered"
+    }
     public enum WatchlistColour: String, Codable, CaseIterable {
         case red = "RED"
         case green = "GREEN"
@@ -18,6 +22,9 @@ public struct Invite: Codable {
         case orange = "ORANGE"
     }
     public var id: Int
+    public var checkedIn: Bool?
+    /** &#39;registered&#39; once the guest completed the registration portal form, otherwise &#39;invited&#39;. */
+    public var status: Status?
     public var registration: Registration?
     /**  */
     public var mobileNumber: String?
@@ -33,9 +40,12 @@ public struct Invite: Codable {
     public var lastName: String?
     public var firstName: String?
     public var groupVisit: GroupVisit?
+    public var assignedStall: AssignedStall?
 
-    public init(id: Int, registration: Registration?, mobileNumber: String?, email: String?, endDate: Date?, inviteWatchlist: InviteWatchlist?, hosts: [Host]?, watchlistColour: WatchlistColour?, location: Location?, startDate: Date?, lastName: String?, firstName: String?, groupVisit: GroupVisit?) {
+    public init(id: Int, checkedIn: Bool?, status: Status?, registration: Registration?, mobileNumber: String?, email: String?, endDate: Date?, inviteWatchlist: InviteWatchlist?, hosts: [Host]?, watchlistColour: WatchlistColour?, location: Location?, startDate: Date?, lastName: String?, firstName: String?, groupVisit: GroupVisit?, assignedStall: AssignedStall?) {
         self.id = id
+        self.checkedIn = checkedIn
+        self.status = status
         self.registration = registration
         self.mobileNumber = mobileNumber
         self.email = email
@@ -48,10 +58,13 @@ public struct Invite: Codable {
         self.lastName = lastName
         self.firstName = firstName
         self.groupVisit = groupVisit
+        self.assignedStall = assignedStall
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable { 
         case id
+        case checkedIn = "checked_in"
+        case status
         case registration
         case mobileNumber = "mobile_number"
         case email
@@ -64,6 +77,7 @@ public struct Invite: Codable {
         case lastName = "last_name"
         case firstName = "first_name"
         case groupVisit = "group_visit"
+        case assignedStall = "assigned_stall"
     }
 
 }
