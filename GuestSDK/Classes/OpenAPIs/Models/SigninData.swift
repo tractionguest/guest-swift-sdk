@@ -13,15 +13,19 @@ public struct SigninData: Codable {
 
     public var customFields: [CustomField]?
     public var name: String?
+    /** Title of the sign-in flow page that captured this entry, as configured in the workflow. Null when the page has none. */
+    public var title: String?
 
-    public init(customFields: [CustomField]?, name: String?) {
+    public init(customFields: [CustomField]?, name: String?, title: String?) {
         self.customFields = customFields
         self.name = name
+        self.title = title
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable { 
         case customFields = "custom_fields"
         case name
+        case title
     }
 
 }
