@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**deleteWatchlist**](WatchlistsAPI.md#deletewatchlist) | **DELETE** /watchlists/{watchlist_id} | Deletes a Watchlist
 [**getWatchlist**](WatchlistsAPI.md#getwatchlist) | **GET** /watchlists/{watchlist_id} | Get a Watchlist
 [**getWatchlists**](WatchlistsAPI.md#getwatchlists) | **GET** /watchlists | List all Watchlists
+[**importWatchlists**](WatchlistsAPI.md#importwatchlists) | **POST** /watchlists/import | Import Watchlists from a CSV
 [**updateWatchlist**](WatchlistsAPI.md#updatewatchlist) | **PUT** /watchlists/{watchlist_id} | Update a Watchlist
 
 
@@ -184,7 +185,7 @@ import GuestSDK
 let limit = 987 // Int | Limits the results to a specified number, defaults to 50 (optional)
 let offset = 987 // Int | Offsets the results to a specified number, defaults to 0 (optional)
 let query = "query_example" // String | Query the results by `first_name`, `last_name`, `email`, `colour`, and `notes` all at once. (optional)
-let withColours = "withColours_example" // String | A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, and `orange` (optional)
+let withColours = "withColours_example" // String | A comma separated list of case-insensitive colour values. i.e., `red`, `green`, `yellow`, `orange`, and `safe` (optional)
 let include = "include_example" // String | A list of comma-separated related models to include (optional)
 
 // List all Watchlists
@@ -207,7 +208,7 @@ Name | Type | Description  | Notes
  **limit** | **Int** | Limits the results to a specified number, defaults to 50 | [optional] 
  **offset** | **Int** | Offsets the results to a specified number, defaults to 0 | [optional] 
  **query** | **String** | Query the results by &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;email&#x60;, &#x60;colour&#x60;, and &#x60;notes&#x60; all at once. | [optional] 
- **withColours** | **String** | A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, and &#x60;orange&#x60; | [optional] 
+ **withColours** | **String** | A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, &#x60;orange&#x60;, and &#x60;safe&#x60; | [optional] 
  **include** | **String** | A list of comma-separated related models to include | [optional] 
 
 ### Return type
@@ -221,6 +222,58 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **importWatchlists**
+```swift
+    open class func importWatchlists(watchlistImportParams: WatchlistImportParams, idempotencyKey: String? = nil, completion: @escaping (_ data: BatchJob?, _ error: Error?) -> Void)
+```
+
+Import Watchlists from a CSV
+
+Creates a batch of `Watchlist` records from a CSV in an async queue. The CSV is validated before anything is queued, and the number of rows is capped by the account's watchlist CSV upload limit. Please note, every action taken against this endpoint is recorded in the audit log.
+
+### Example 
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import GuestSDK
+
+let watchlistImportParams = WatchlistImportParams(csvData: "csvData_example") // WatchlistImportParams | The CSV of `Watchlist` records to import
+let idempotencyKey = "idempotencyKey_example" // String | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it's submitted. We store idempotency keys for only 24 hours. Any `Idempotency-Key` shorter than 10 characters will be ignored (optional)
+
+// Import Watchlists from a CSV
+WatchlistsAPI.importWatchlists(watchlistImportParams: watchlistImportParams, idempotencyKey: idempotencyKey) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **watchlistImportParams** | [**WatchlistImportParams**](WatchlistImportParams.md) | The CSV of &#x60;Watchlist&#x60; records to import | 
+ **idempotencyKey** | **String** | An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored | [optional] 
+
+### Return type
+
+[**BatchJob**](BatchJob.md)
+
+### Authorization
+
+[TractionGuestAuth](../README.md#TractionGuestAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

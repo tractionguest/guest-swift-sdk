@@ -159,7 +159,7 @@ open class WatchlistsAPI {
      - parameter limit: (query) Limits the results to a specified number, defaults to 50 (optional)
      - parameter offset: (query) Offsets the results to a specified number, defaults to 0 (optional)
      - parameter query: (query) Query the results by &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;email&#x60;, &#x60;colour&#x60;, and &#x60;notes&#x60; all at once. (optional)
-     - parameter withColours: (query) A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, and &#x60;orange&#x60; (optional)
+     - parameter withColours: (query) A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, &#x60;orange&#x60;, and &#x60;safe&#x60; (optional)
      - parameter include: (query) A list of comma-separated related models to include (optional)
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the result
@@ -185,7 +185,7 @@ open class WatchlistsAPI {
      - parameter limit: (query) Limits the results to a specified number, defaults to 50 (optional)
      - parameter offset: (query) Offsets the results to a specified number, defaults to 0 (optional)
      - parameter query: (query) Query the results by &#x60;first_name&#x60;, &#x60;last_name&#x60;, &#x60;email&#x60;, &#x60;colour&#x60;, and &#x60;notes&#x60; all at once. (optional)
-     - parameter withColours: (query) A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, and &#x60;orange&#x60; (optional)
+     - parameter withColours: (query) A comma separated list of case-insensitive colour values. i.e., &#x60;red&#x60;, &#x60;green&#x60;, &#x60;yellow&#x60;, &#x60;orange&#x60;, and &#x60;safe&#x60; (optional)
      - parameter include: (query) A list of comma-separated related models to include (optional)
      - returns: RequestBuilder<PaginatedWatchlistList> 
      */
@@ -206,6 +206,52 @@ open class WatchlistsAPI {
         let requestBuilder: RequestBuilder<PaginatedWatchlistList>.Type = GuestSDKAPI.requestBuilderFactory.getBuilder()
 
         return requestBuilder.init(method: "GET", URLString: (url?.string ?? URLString), parameters: parameters, isBody: false)
+    }
+
+    /**
+     Import Watchlists from a CSV
+     
+     - parameter watchlistImportParams: (body) The CSV of &#x60;Watchlist&#x60; records to import 
+     - parameter idempotencyKey: (header) An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the result
+     */
+    open class func importWatchlists(watchlistImportParams: WatchlistImportParams, idempotencyKey: String? = nil, apiResponseQueue: DispatchQueue = GuestSDKAPI.apiResponseQueue, completion: @escaping ((_ result: Result<BatchJob, Error>) -> Void)) {
+        importWatchlistsWithRequestBuilder(watchlistImportParams: watchlistImportParams, idempotencyKey: idempotencyKey).execute(apiResponseQueue) { result -> Void in
+            switch result {
+            case let .success(response):
+                completion(.success(response.body!))
+            case let .failure(error):
+                completion(.failure(error))
+            }
+        }
+    }
+
+    /**
+     Import Watchlists from a CSV
+     - POST /watchlists/import
+     - Creates a batch of `Watchlist` records from a CSV in an async queue. The CSV is validated before anything is queued, and the number of rows is capped by the account's watchlist CSV upload limit. Please note, every action taken against this endpoint is recorded in the audit log.
+     - :
+       - type: openIdConnect
+       - name: TractionGuestAuth
+     - parameter watchlistImportParams: (body) The CSV of &#x60;Watchlist&#x60; records to import 
+     - parameter idempotencyKey: (header) An optional idempotency key to allow for repeat API requests. Any API request with this key will only be executed once, no matter how many times it&#39;s submitted. We store idempotency keys for only 24 hours. Any &#x60;Idempotency-Key&#x60; shorter than 10 characters will be ignored (optional)
+     - returns: RequestBuilder<BatchJob> 
+     */
+    open class func importWatchlistsWithRequestBuilder(watchlistImportParams: WatchlistImportParams, idempotencyKey: String? = nil) -> RequestBuilder<BatchJob> {
+        let path = "/watchlists/import"
+        let URLString = GuestSDKAPI.basePath + path
+        let parameters = JSONEncodingHelper.encodingParameters(forEncodableObject: watchlistImportParams)
+
+        let url = URLComponents(string: URLString)
+        let nillableHeaders: [String: Any?] = [
+            "Idempotency-Key": idempotencyKey?.encodeToJSON()
+        ]
+        let headerParameters = APIHelper.rejectNilHeaders(nillableHeaders)
+
+        let requestBuilder: RequestBuilder<BatchJob>.Type = GuestSDKAPI.requestBuilderFactory.getBuilder()
+
+        return requestBuilder.init(method: "POST", URLString: (url?.string ?? URLString), parameters: parameters, isBody: true, headers: headerParameters)
     }
 
     /**
