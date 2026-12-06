@@ -16,6 +16,7 @@ public struct WatchlistCreateParams: Codable {
         case yellow = "YELLOW"
         case green = "GREEN"
         case orange = "ORANGE"
+        case safe = "SAFE"
     }
     public var aliases: [String]?
     public var notes: String?

@@ -17,7 +17,7 @@ open class LocationsAPI {
      - parameter apiResponseQueue: The queue on which api response is dispatched.
      - parameter completion: completion handler to receive the result
      */
-    open class func getLocation(locationId: String, apiResponseQueue: DispatchQueue = GuestSDKAPI.apiResponseQueue, completion: @escaping ((_ result: Result<Location, Error>) -> Void)) {
+    open class func getLocation(locationId: String, apiResponseQueue: DispatchQueue = GuestSDKAPI.apiResponseQueue, completion: @escaping ((_ result: Result<LocationDetail, Error>) -> Void)) {
         getLocationWithRequestBuilder(locationId: locationId).execute(apiResponseQueue) { result -> Void in
             switch result {
             case let .success(response):
@@ -36,9 +36,9 @@ open class LocationsAPI {
        - type: openIdConnect
        - name: TractionGuestAuth
      - parameter locationId: (path)  
-     - returns: RequestBuilder<Location> 
+     - returns: RequestBuilder<LocationDetail> 
      */
-    open class func getLocationWithRequestBuilder(locationId: String) -> RequestBuilder<Location> {
+    open class func getLocationWithRequestBuilder(locationId: String) -> RequestBuilder<LocationDetail> {
         var path = "/locations/{location_id}"
         let locationIdPreEscape = "\(APIHelper.mapValueToPathItem(locationId))"
         let locationIdPostEscape = locationIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -48,7 +48,7 @@ open class LocationsAPI {
         
         let url = URLComponents(string: URLString)
 
-        let requestBuilder: RequestBuilder<Location>.Type = GuestSDKAPI.requestBuilderFactory.getBuilder()
+        let requestBuilder: RequestBuilder<LocationDetail>.Type = GuestSDKAPI.requestBuilderFactory.getBuilder()
 
         return requestBuilder.init(method: "GET", URLString: (url?.string ?? URLString), parameters: parameters, isBody: false)
     }

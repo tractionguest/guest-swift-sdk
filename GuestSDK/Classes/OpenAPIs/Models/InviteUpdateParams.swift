@@ -18,6 +18,7 @@ public struct InviteUpdateParams: Codable {
     public var notificationTriggers: [NotificationTriggerCreateParams]?
     public var firstName: String?
     public var emailTemplateId: Int?
+    public var flexValues: [FlexValue]?
     public var customFields: [CustomField]?
     public var hostIds: [Int]?
     public var title: String?
@@ -28,14 +29,17 @@ public struct InviteUpdateParams: Codable {
     public var email: String?
     public var company: String?
     public var groupVisitId: Int?
+    public var licensePlate: String?
+    public var parkingStall: InviteCreateParamsParkingStall?
 
-    public init(mobileNumber: String?, userId: Int?, onPremise: Bool?, notificationTriggers: [NotificationTriggerCreateParams]?, firstName: String?, emailTemplateId: Int?, customFields: [CustomField]?, hostIds: [Int]?, title: String?, startDate: Date?, lastName: String?, endDate: Date?, email: String?, company: String?, groupVisitId: Int?) {
+    public init(mobileNumber: String?, userId: Int?, onPremise: Bool?, notificationTriggers: [NotificationTriggerCreateParams]?, firstName: String?, emailTemplateId: Int?, flexValues: [FlexValue]?, customFields: [CustomField]?, hostIds: [Int]?, title: String?, startDate: Date?, lastName: String?, endDate: Date?, email: String?, company: String?, groupVisitId: Int?, licensePlate: String?, parkingStall: InviteCreateParamsParkingStall?) {
         self.mobileNumber = mobileNumber
         self.userId = userId
         self.onPremise = onPremise
         self.notificationTriggers = notificationTriggers
         self.firstName = firstName
         self.emailTemplateId = emailTemplateId
+        self.flexValues = flexValues
         self.customFields = customFields
         self.hostIds = hostIds
         self.title = title
@@ -45,6 +49,8 @@ public struct InviteUpdateParams: Codable {
         self.email = email
         self.company = company
         self.groupVisitId = groupVisitId
+        self.licensePlate = licensePlate
+        self.parkingStall = parkingStall
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable { 
@@ -54,6 +60,7 @@ public struct InviteUpdateParams: Codable {
         case notificationTriggers = "notification_triggers"
         case firstName = "first_name"
         case emailTemplateId = "email_template_id"
+        case flexValues = "flex_values"
         case customFields = "custom_fields"
         case hostIds = "host_ids"
         case title
@@ -63,6 +70,8 @@ public struct InviteUpdateParams: Codable {
         case email
         case company
         case groupVisitId = "group_visit_id"
+        case licensePlate = "license_plate"
+        case parkingStall = "parking_stall"
     }
 
 }

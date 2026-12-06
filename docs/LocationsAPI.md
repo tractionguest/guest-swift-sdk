@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 # **getLocation**
 ```swift
-    open class func getLocation(locationId: String, completion: @escaping (_ data: Location?, _ error: Error?) -> Void)
+    open class func getLocation(locationId: String, completion: @escaping (_ data: LocationDetail?, _ error: Error?) -> Void)
 ```
 
 Get the details of a location
@@ -45,7 +45,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Location**](Location.md)
+[**LocationDetail**](LocationDetail.md)
 
 ### Authorization
 
