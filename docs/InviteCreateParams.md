@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **notificationTriggers** | [NotificationTriggerCreateParams] |  | [optional] 
 **firstName** | **String** |  | 
 **emailTemplateId** | **Int** |  | [optional] 
+**flexValues** | [FlexValue] |  | [optional] 
 **customFields** | [CustomField] |  | [optional] 
 **hostIds** | **[Int]** |  | [optional] 
 **watchlistColour** | **String** |  | [optional] 
@@ -17,6 +18,8 @@ Name | Type | Description | Notes
 **email** | **String** |  | 
 **company** | **String** |  | [optional] 
 **groupVisitId** | **Int** |  | [optional] 
+**licensePlate** | **String** |  | [optional] 
+**parkingStall** | [**InviteCreateParamsParkingStall**](InviteCreateParamsParkingStall.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
